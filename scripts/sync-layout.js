@@ -38,16 +38,22 @@ const ROOT_PAGES = {
   'perfil.html': null,
   'admin.html': null,
   'restablecer-contrasena.html': null,
+  '404.html': null,
 };
+// Paginas que se sirven desde cualquier ruta (Vercel muestra 404.html en
+// /lo-que-sea/no-existe): sus links tienen que ser absolutos desde la raiz.
+const ROOT_ABSOLUTE = new Set(['404.html']);
 // Carpetas cuyas paginas cuelgan de "Abramos debate".
 const SUBDIRS = { articulos: 'debate', tematicas: 'debate' };
 // Paginas privadas o de servicio: no van al sitemap.
-const NOT_IN_SITEMAP = new Set(['perfil.html', 'admin.html', 'restablecer-contrasena.html']);
+const NOT_IN_SITEMAP = new Set(['perfil.html', 'admin.html', 'restablecer-contrasena.html', '404.html']);
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 function listPages() {
-  const pages = Object.entries(ROOT_PAGES).map(([file, section]) => ({ file, section, base: '' }));
+  const pages = Object.entries(ROOT_PAGES)
+    .filter(([file]) => fs.existsSync(path.join(ROOT, file)))
+    .map(([file, section]) => ({ file, section, base: ROOT_ABSOLUTE.has(file) ? '/' : '' }));
   Object.entries(SUBDIRS).forEach(([dir, section]) => {
     fs.readdirSync(path.join(ROOT, dir))
       .filter((f) => f.endsWith('.html'))

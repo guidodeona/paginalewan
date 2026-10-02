@@ -7,6 +7,8 @@ Sitio estático (HTML + CSS + JS sin framework) publicado en Vercel, con Supabas
 1. Crear `articulos/<id>.html` (copiar uno existente como base).
 2. Sumar la entrada en `data/articles.json`. El `id` tiene que coincidir con el nombre del archivo. `secondaryCategories` es opcional y hace que la nota aparezca también en otras temáticas.
 3. Correr `node scripts/sync-layout.js`: le pone el header y el footer correctos y lo agrega al `sitemap.xml`.
+4. Correr `python scripts/og-images.py`: genera la imagen para compartir en redes (1200×630) en `assets/images/og/<id>.jpg`. En el `<head>` del artículo, `og:image` y `twitter:image` tienen que apuntar a esa imagen.
+5. Revisar que el `<title>` tenga como mucho ~60 caracteres y la `meta description` como mucho ~155: si son más largos, Google los corta en los resultados.
 
 ## Cambiar el menú o el footer
 
@@ -24,3 +26,5 @@ Desde el panel de moderación (`admin.html`), las administradoras pueden:
 ## Qué no se publica
 
 `.vercelignore` excluye `supabase/`, `scripts/`, `partials/`, `assets/images/sin-usar/` y este README.
+
+`404.html` es la página que muestra Vercel ante cualquier dirección inexistente; por eso todos sus links son absolutos (`/...`).

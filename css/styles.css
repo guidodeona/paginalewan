@@ -1039,6 +1039,7 @@ h1, h2, h3,
    Pagina de Actividades / Multimedia (hub)
    ========================================================================== */
 .page-hero-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 60ch; margin-top: 0.5rem; }
+.page-hero .hero-actions { margin-top: 1.75rem; }
 
 .activities-hub { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
 
