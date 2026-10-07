@@ -957,7 +957,32 @@ h1, h2, h3,
   border-top: 1px solid var(--border-subtle);
   display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
-.article-share span { font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--color-text); }
+.article-share { justify-content: space-between; }
+
+/* Compartir */
+.share-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.75rem; }
+.share-bar--top { margin-top: 1rem; }
+.share-bar-label { font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; color: var(--text-muted); }
+.share-bar--end .share-bar-label { font-size: 0.95rem; color: var(--color-text); }
+.share-bar-buttons { display: flex; gap: 0.5rem; }
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--surface); color: var(--color-text); box-shadow: var(--shadow-card);
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+.share-btn:hover, .share-btn:focus-visible { transform: translateY(-2px); color: var(--color-blanco); }
+.share-btn--whatsapp:hover, .share-btn--whatsapp:focus-visible { background: #1FA855; }
+.share-btn--x:hover, .share-btn--x:focus-visible { background: #111; }
+.share-btn--facebook:hover, .share-btn--facebook:focus-visible { background: #1877F2; }
+.share-btn--copy:hover, .share-btn--copy:focus-visible,
+.share-btn--native:hover, .share-btn--native:focus-visible { background: var(--color-rosa-deep); }
+.share-bar-feedback { font-size: 0.85rem; font-weight: 600; color: var(--color-rosa-text); min-height: 1em; }
+
+/* Segui leyendo */
+.related-section { padding-block: clamp(2rem, 4vw, 3rem); background: var(--color-gris); }
+.related-title { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.5vw, 1.6rem); font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
+a.card-thumb { display: block; }
 
 /* ==========================================================================
    Comentarios
