@@ -3,7 +3,7 @@
 -- ============================================================================
 -- IMPORTANTE al actualizar: despues de cambiar este archivo hay que volver a
 -- correrlo entero en el SQL Editor. El frontend tolera las dos versiones
--- (con y sin las secciones 9-12), asi que da igual si se publica primero la
+-- (con y sin las secciones 9-13), asi que da igual si se publica primero la
 -- web o se corre primero el SQL.
 -- Correr una sola vez en el SQL Editor de Supabase (Project > SQL Editor > New
 -- query > pegar todo este archivo > Run). Es idempotente: se puede volver a
@@ -280,10 +280,12 @@ declare
   v_has_children boolean;
 begin
   select author_id into v_author from public.comments where id = p_comment_id;
-  if v_author is null then
+  -- "not found" en vez de "v_author is null": el autor puede ser null si
+  -- borro su cuenta (seccion 13) y el comentario quedo como placeholder.
+  if not found then
     raise exception 'Comentario no encontrado.' using errcode = 'P0002';
   end if;
-  if v_author <> auth.uid() and not public.is_admin() then
+  if v_author is distinct from auth.uid() and not public.is_admin() then
     raise exception 'No tenés permiso para eliminar este comentario.' using errcode = '42501';
   end if;
 
@@ -783,6 +785,59 @@ revoke execute on function public.report_comment(uuid, text) from public, anon;
 revoke execute on function public.dismiss_comment_reports(uuid) from public, anon;
 grant execute on function public.report_comment(uuid, text) to authenticated;
 grant execute on function public.dismiss_comment_reports(uuid) to authenticated;
+
+-- ============================================================================
+-- 13. Eliminar la propia cuenta (derecho de supresion, Ley 25.326 art. 16)
+-- ============================================================================
+-- Borra la cuenta y todos sus datos: perfil, datos privados, redes, likes,
+-- reportes, suscripcion al newsletter (por el mismo mail) y comentarios.
+-- Excepcion: un comentario que tiene respuestas de otras personas no se
+-- borra entero (se perderian esas respuestas): queda como
+-- "[Este comentario fue eliminado]", sin texto y sin autor.
+-- La foto de perfil la borra el navegador ANTES de llamar a esta funcion,
+-- via la API de Storage (Supabase no permite borrar archivos con SQL).
+
+-- Los comentarios pueden quedar sin autor (antes, borrar el perfil borraba en
+-- cascada sus comentarios y, con ellos, las respuestas de otras personas).
+alter table public.comments alter column author_id drop not null;
+alter table public.comments drop constraint if exists comments_author_id_fkey;
+alter table public.comments add constraint comments_author_id_fkey
+  foreign key (author_id) references public.profiles(id) on delete set null;
+
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_email text;
+begin
+  if v_uid is null then
+    raise exception 'Debés iniciar sesión.' using errcode = '42501';
+  end if;
+  select email into v_email from auth.users where id = v_uid;
+
+  -- Comentarios con respuestas de otras personas: quedan como placeholder.
+  update public.comments c set is_deleted = true, body = ''
+    where c.author_id = v_uid
+      and exists (select 1 from public.comments r where r.parent_id = c.id);
+  -- El resto de sus comentarios se borra (y con ellos las respuestas propias).
+  delete from public.comments where author_id = v_uid and not is_deleted;
+
+  if v_email is not null then
+    delete from public.newsletter_subscribers where lower(email) = lower(v_email);
+  end if;
+
+  -- Borrar el usuario de Auth borra en cascada profiles y, desde ahi,
+  -- profile_private, profile_social_links, likes y reportes.
+  delete from auth.users where id = v_uid;
+end;
+$$;
+
+revoke execute on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
 
 -- ============================================================================
 -- PASO MANUAL — promover tu cuenta a administradora "ActivemosJoven"

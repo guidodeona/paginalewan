@@ -23,6 +23,12 @@ Desde el panel de moderación (`admin.html`), las administradoras pueden:
 - editar y eliminar comentarios, y revisar o descartar los reportes de comentarios;
 - ver, dar de baja y exportar a CSV los suscriptores del newsletter.
 
+## Privacidad
+
+- `politica-de-privacidad.html` describe qué datos se recolectan y cómo ejercer los derechos de la Ley 25.326. Si se agrega una función que guarde datos nuevos (o una herramienta como Google Analytics), hay que actualizarla.
+- Desde **Mi perfil**, cada persona puede descargar sus datos (JSON) o eliminar su cuenta (`delete_my_account()` en `supabase/schema.sql`, sección 13).
+- Las fuentes (Fredoka y Urbanist) están en `assets/fonts/`: el sitio no carga nada de Google Fonts.
+
 ## Qué no se publica
 
 `.vercelignore` excluye `supabase/`, `scripts/`, `partials/`, `assets/images/sin-usar/` y este README.

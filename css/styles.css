@@ -1,4 +1,30 @@
 /* ==========================================================================
+   Fuentes alojadas en el propio sitio (antes venian de Google Fonts, que
+   recibia la IP de cada visitante). Son fuentes variables: un archivo por
+   familia y juego de caracteres cubre todos los grosores.
+   ========================================================================== */
+@font-face {
+  font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/fredoka-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Urbanist'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url('../assets/fonts/urbanist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Urbanist'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url('../assets/fonts/urbanist-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==========================================================================
    Variables
    ========================================================================== */
 :root {
@@ -1390,6 +1416,18 @@ body.lightbox-open { overflow: hidden; }
   padding: 1.75rem;
 }
 .profile-fieldset { border: none; padding: 0; margin: 0 0 1.75rem; }
+.privacy-legal-note { font-size: 0.85rem; color: var(--text-muted); border-left: 3px solid var(--border-subtle); padding-left: 1rem; }
+.profile-data-section { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); }
+.profile-data-title { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.profile-data-section .profile-field-hint a { color: var(--color-rosa-text); text-decoration: underline; }
+.profile-data-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.profile-delete-toggle { font-size: 0.88rem; font-weight: 700; color: var(--color-naranja-text); text-decoration: underline; }
+.profile-delete-box { margin-top: 1.25rem; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-naranja-text); background: var(--color-naranja-tint); }
+.profile-delete-box p { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.9rem; }
+.profile-delete-box label { display: block; font-size: 0.88rem; margin-bottom: 0.9rem; }
+.profile-delete-box input { display: block; width: 100%; max-width: 260px; margin-top: 0.4rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--surface); color: var(--color-text); font: inherit; }
+.profile-delete-btn { background: var(--color-naranja-deep); color: var(--color-blanco); white-space: normal; text-align: center; }
+.profile-delete-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .profile-fieldset + .profile-fieldset { padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); }
 .profile-fieldset legend {
   font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem;

@@ -106,7 +106,7 @@
           </label>
           <label class="auth-consent-row">
             <input type="checkbox" name="termsAccepted" required>
-            <span>Acepto los <a href="${BASE_PATH}terminos-y-condiciones.html" target="_blank" rel="noopener">Términos y Condiciones</a>. *</span>
+            <span>Acepto los <a href="${BASE_PATH}terminos-y-condiciones.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="${BASE_PATH}politica-de-privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. *</span>
           </label>
           <p class="comment-form-feedback" data-auth-feedback="signup" role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary">Crear cuenta</button>

@@ -393,6 +393,85 @@
     }
   }
 
+  // --- Tus datos: descargar (derecho de acceso) y eliminar (supresion) ------
+  // Ley 25.326, arts. 14 y 16. La eliminacion real la hace la funcion
+  // delete_my_account() de supabase/schema.sql (seccion 13); aca solo se
+  // borra antes la foto de perfil, porque Storage no se puede limpiar con SQL.
+  async function exportMyData() {
+    const feedback = document.querySelector('[data-export-feedback]');
+    const user = window.ActivemosAuth.getUser();
+    feedback.textContent = 'Preparando tu archivo...';
+    const c = client();
+    const [profile, privateRes, socialRes, commentsRes, likesRes] = await Promise.all([
+      window.ActivemosAuth.fetchOwnProfile(),
+      c.from('profile_private').select('phone, birth_date, updated_at').eq('id', user.id).maybeSingle(),
+      c.from('profile_social_links').select('platform, url, is_public, created_at').eq('profile_id', user.id),
+      c.from('comments').select('id, article_id, parent_id, body, created_at, updated_at, is_deleted').eq('author_id', user.id),
+      c.from('article_likes').select('article_id, created_at').eq('user_id', user.id),
+    ]);
+    const data = {
+      generado: new Date().toISOString(),
+      cuenta: { id: user.id, email: user.email, creada: user.created_at },
+      perfil: profile,
+      datos_privados: privateRes.data || null,
+      redes_sociales: socialRes.data || [],
+      comentarios: commentsRes.data || [],
+      me_gusta_en_articulos: likesRes.data || [],
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mis-datos-activemos-joven-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback.textContent = 'Listo, se descargó un archivo con tus datos.';
+  }
+
+  async function deleteMyAccount() {
+    const feedback = document.querySelector('[data-delete-feedback]');
+    const button = document.querySelector('[data-delete-account]');
+    const user = window.ActivemosAuth.getUser();
+    button.disabled = true;
+    feedback.textContent = 'Eliminando tu cuenta...';
+
+    // 1. Fotos de perfil subidas (carpeta avatars/<user_id>/).
+    const { data: files } = await client().storage.from('avatars').list(user.id, { limit: 100 });
+    if (files && files.length) {
+      await client().storage.from('avatars').remove(files.map((f) => `${user.id}/${f.name}`));
+    }
+
+    // 2. Cuenta y todos sus datos.
+    const { error } = await client().rpc('delete_my_account');
+    if (error) {
+      button.disabled = false;
+      feedback.textContent = 'No se pudo eliminar la cuenta. Volvé a intentar o escribinos a activemos.joven@gmail.com.';
+      return;
+    }
+    // La sesion ya no es valida: se limpia del navegador y se avisa.
+    await client().auth.signOut().catch(() => {});
+    loadedForUserId = null;
+    showGate('Tu cuenta y tus datos fueron eliminados. Gracias por haber sido parte de Activemos Joven.', false);
+  }
+
+  function initDataSection() {
+    document.querySelector('[data-export-data]').addEventListener('click', exportMyData);
+    const toggle = document.querySelector('[data-delete-toggle]');
+    const box = document.querySelector('[data-delete-box]');
+    const confirmInput = document.querySelector('[data-delete-confirm]');
+    const button = document.querySelector('[data-delete-account]');
+    toggle.addEventListener('click', () => {
+      box.hidden = !box.hidden;
+      toggle.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) confirmInput.focus();
+    });
+    confirmInput.addEventListener('input', () => {
+      button.disabled = confirmInput.value.trim().toUpperCase() !== 'ELIMINAR';
+    });
+    button.addEventListener('click', deleteMyAccount);
+  }
+
   let loadedForUserId = null;
 
   async function evaluateAccess() {
@@ -436,6 +515,7 @@
     });
     document.querySelector('[data-avatar-remove]').addEventListener('click', removeCustomAvatar);
     document.querySelector('[data-profile-form]').addEventListener('submit', handleFormSubmit);
+    initDataSection();
 
     window.ActivemosAuth.onChange(() => evaluateAccess());
   }

@@ -11,9 +11,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Urbanist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -195,6 +192,25 @@
           <p class="comment-form-feedback" data-profile-feedback role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary">Guardar cambios</button>
         </form>
+
+        <section class="profile-data-section" aria-labelledby="profileDataTitle">
+          <h2 id="profileDataTitle" class="profile-data-title">Tus datos</h2>
+          <p class="profile-field-hint">Podés descargar una copia de todo lo que guardamos sobre vos o eliminar tu cuenta. Más detalles en la <a href="politica-de-privacidad.html">Política de Privacidad</a>.</p>
+          <div class="profile-data-actions">
+            <button type="button" class="btn btn-outline-pink" data-export-data>Descargar mis datos</button>
+            <button type="button" class="profile-delete-toggle" data-delete-toggle aria-expanded="false" aria-controls="profileDeleteBox">Eliminar mi cuenta</button>
+          </div>
+          <p class="comment-form-feedback" data-export-feedback role="status" aria-live="polite"></p>
+
+          <div class="profile-delete-box" id="profileDeleteBox" data-delete-box hidden>
+            <p><strong>Esta acción no se puede deshacer.</strong> Se borran tu cuenta, tu perfil, tu foto, tus comentarios, tus "me gusta" y tu suscripción al newsletter. Si alguien respondió uno de tus comentarios, ese comentario queda como "eliminado", sin tu nombre ni tu texto, para no perder las respuestas.</p>
+            <label>Para confirmar, escribí <strong>ELIMINAR</strong>
+              <input type="text" data-delete-confirm autocomplete="off" spellcheck="false">
+            </label>
+            <p class="comment-form-feedback" data-delete-feedback role="status" aria-live="polite"></p>
+            <button type="button" class="btn profile-delete-btn" data-delete-account disabled>Eliminar definitivamente</button>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -250,7 +266,7 @@
 
   <div class="container footer-bottom">
     <p>&copy; <span id="year"></span> ActivemosJoven. Todos los derechos reservados.</p>
-    <p><a href="terminos-y-condiciones.html">Términos y Condiciones</a></p>
+    <p><a href="terminos-y-condiciones.html">Términos y Condiciones</a> · <a href="politica-de-privacidad.html">Política de Privacidad</a></p>
   </div>
 </footer>
 

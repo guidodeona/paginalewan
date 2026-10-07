@@ -35,6 +35,7 @@ const ROOT_PAGES = {
   'actividades.html': 'actividades',
   'multimedia.html': 'multimedia',
   'terminos-y-condiciones.html': 'terminos',
+  'politica-de-privacidad.html': 'privacidad',
   'perfil.html': null,
   'admin.html': null,
   'restablecer-contrasena.html': null,
