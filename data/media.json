@@ -1,16 +1,50 @@
 {
-  "videos": [],
   "podcast": {
-    "show": {},
-    "episodes": []
-  },
-  "gallery": [
-    { "src": "assets/images/monumento.jpeg", "alt": "Monumento a la Bandera, Rosario" },
-    { "src": "assets/images/bandera.jpeg", "alt": "Bandera argentina" },
-    { "src": "assets/images/santafe.jpeg", "alt": "Vista de Santa Fe" },
-    { "src": "assets/images/manos.jpeg", "alt": "Manos de jóvenes participando" },
-    { "src": "assets/images/manos2.jpeg", "alt": "Manos de jóvenes participando en comunidad" },
-    { "src": "assets/images/mapa.jpeg", "alt": "Mapa ilustrando el territorio y su soberanía" }
-  ],
-  "resources": []
+    "show": {
+      "title": "Activemos Debate",
+      "description": "Un espacio de encuentro y conversación impulsado por Activemos Joven. A través de entrevistas a referentes de distintos ámbitos, buscamos conocer sus historias, compartir experiencias y escuchar diferentes miradas sobre la política, la sociedad y los temas que nos atraviesan.",
+      "links": {
+        "youtube": "https://www.youtube.com/@activemosjoven",
+        "spotify": "https://open.spotify.com/show/2YyZ0IEx5SK47k2QdDMo2L"
+      }
+    },
+    "episodes": [
+      {
+        "title": "\"El acceso al suelo no se puede dejar librado al MERCADO\" - FABIANA ESCOBAR - EP 04",
+        "description": "En este episodio conversamos con Fabiana Escobar sobre urbanismo, su historia de vida y el camino de aprendizajes que fue construyendo a lo largo de su trayectoria.",
+        "date": "2026-12-12",
+        "duration": "54 min",
+        "url": "https://www.youtube.com/watch?v=afZb2PEUzrs",
+        "image": "assets/images/podcast/ep-04-fabiana-escobar.jpg",
+        "cta": "Ver episodio"
+      },
+      {
+        "title": "\"Los salesianos me salvaron LA VIDA\" - ÁNGEL «YAYO» BALTUZZI - EP 03",
+        "description": "En este episodio de Activemos Debate conversamos con Ángel «Yayo» Baltuzzi, sobre su trayectoria política, sus experiencias de militancia y una historia atravesada por momentos fundamentales de nuestro país.",
+        "date": "2026-12-05",
+        "duration": "50 min",
+        "url": "https://www.youtube.com/watch?v=t0jxprMVjB0",
+        "image": "assets/images/podcast/ep-03-angel-yayo-baltuzzi.jpg",
+        "cta": "Ver episodio"
+      },
+      {
+        "title": "\"En el mundo sindical me veían como un bicho RARO\" - VICTORIA \"CUQUI\" RODRIGUEZ - EP 02",
+        "description": "En este episodio conversamos con Victoria «Cuqui» Rodríguez, referente sindical y parte de la comunidad LGBT+, sobre su trayectoria, sus experiencias de militancia, la organización colectiva y la lucha por los derechos de las diversidades.",
+        "date": "2026-11-28",
+        "duration": "38 min",
+        "url": "https://www.youtube.com/watch?v=GrGnW5_4uOk",
+        "image": "assets/images/podcast/ep-02-victoria-cuqui-rodriguez.jpg",
+        "cta": "Ver episodio"
+      },
+      {
+        "title": "\"En mi casa no se hablaba de POLÍTICA\" - JORGE SIMÓN - EP 01",
+        "description": "En este primer episodio nos encontramos con Jorge Simón, economista, para conversar sobre su historia de vida, su trayectoria profesional, sus experiencias en la gestión pública, la economía y su mirada sobre la realidad política y social.",
+        "date": "2026-11-20",
+        "duration": "37 min",
+        "url": "https://www.youtube.com/watch?v=MfnHGLFfhvY",
+        "image": "assets/images/podcast/ep-01-jorge-simon.jpg",
+        "cta": "Ver episodio"
+      }
+    ]
+  }
 }

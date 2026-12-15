@@ -33,7 +33,7 @@ const ROOT_PAGES = {
   'somos.html': 'somos',
   'abramos-debate.html': 'debate',
   'actividades.html': 'actividades',
-  'multimedia.html': 'multimedia',
+  'podcast.html': 'podcast',
   'terminos-y-condiciones.html': 'terminos',
   'politica-de-privacidad.html': 'privacidad',
   'perfil.html': null,

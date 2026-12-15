@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/multimedia.html", "destination": "/podcast.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -4,30 +4,30 @@
 <meta charset="UTF-8">
 <script>(function(){try{var t=localStorage.getItem('activemos-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multimedia: videos, podcast y galería — Activemos Joven</title>
-<meta name="description" content="Videos, podcast, galería de fotos y recursos descargables de Activemos Joven. Todo el contenido multimedia de nuestra militancia en un solo lugar.">
-<meta name="keywords" content="Activemos Joven, multimedia, videos, podcast, galería, recursos, juventud política, Santa Fe">
+<title>Podcast Activemos Debate — Activemos Joven</title>
+<meta name="description" content="Activemos Debate, el podcast de Activemos Joven: entrevistas a referentes de distintos ámbitos sobre política, sociedad y los temas que nos atraviesan.">
+<meta name="keywords" content="Activemos Joven, Activemos Debate, podcast, entrevistas, juventud política, Santa Fe">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Activemos Joven">
 <meta name="theme-color" content="#ED25B2">
-<link rel="canonical" href="https://activemosjoven.vercel.app/multimedia.html">
+<link rel="canonical" href="https://activemosjoven.vercel.app/podcast.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Activemos Joven">
-<meta property="og:title" content="Multimedia — Activemos Joven">
-<meta property="og:description" content="Videos, podcast, galería de fotos y recursos descargables de Activemos Joven.">
+<meta property="og:title" content="Podcast Activemos Debate — Activemos Joven">
+<meta property="og:description" content="Activemos Debate, el podcast de Activemos Joven: entrevistas a referentes de distintos ámbitos sobre política, sociedad y los temas que nos atraviesan.">
 <meta property="og:image" content="https://activemosjoven.vercel.app/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de Activemos Joven">
 <meta property="og:locale" content="es_AR">
-<meta property="og:url" content="https://activemosjoven.vercel.app/multimedia.html">
+<meta property="og:url" content="https://activemosjoven.vercel.app/podcast.html">
 
 <!-- Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multimedia — Activemos Joven">
-<meta name="twitter:description" content="Videos, podcast, galería de fotos y recursos descargables de Activemos Joven.">
+<meta name="twitter:title" content="Podcast Activemos Debate — Activemos Joven">
+<meta name="twitter:description" content="Activemos Debate, el podcast de Activemos Joven: entrevistas a referentes de distintos ámbitos sobre política, sociedad y los temas que nos atraviesan.">
 <meta name="twitter:image" content="https://activemosjoven.vercel.app/assets/images/og-image.jpg">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,18 +57,7 @@
         <li><a href="somos.html">Somos</a></li>
         <li><a href="abramos-debate.html">Abramos debate</a></li>
         <li><a href="actividades.html">Actividades</a></li>
-        <li class="has-dropdown">
-          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="dropdownRecursos">
-            Recursos
-            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-          </button>
-          <ul class="dropdown" id="dropdownRecursos">
-            <li><a href="multimedia.html#recursos">Materiales</a></li>
-            <li><a href="multimedia.html#recursos">Guías</a></li>
-            <li><a href="abramos-debate.html">Noticias</a></li>
-            <li><a href="multimedia.html" class="active" aria-current="page">Multimedia</a></li>
-          </ul>
-        </li>
+        <li><a href="podcast.html" class="active" aria-current="page">Podcast</a></li>
         <li><a href="index.html#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -95,57 +84,18 @@
       <nav class="article-breadcrumb" aria-label="Ruta de navegación">
         <a href="index.html#inicio">Inicio</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Multimedia</span>
+        <span aria-current="page">Podcast</span>
       </nav>
-      <h1 class="section-heading"><span class="pre">NUESTRO</span><span class="brush-word brush-word--sm">MULTIMEDIA</span></h1>
-      <p class="page-hero-desc">Videos, podcast, fotos y materiales descargables de nuestra militancia. Todo lo que producimos, en un solo lugar.</p>
+      <h1 class="section-heading"><span class="pre">NUESTRO</span><span class="brush-word brush-word--sm">PODCAST</span></h1>
     </div>
   </section>
 
-  <section class="media-hub">
-    <div class="container">
-      <div class="media-tabs" role="tablist" aria-label="Secciones de multimedia">
-        <button type="button" class="media-tab" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="true" data-tab="videos">Videos</button>
-        <button type="button" class="media-tab" role="tab" id="tab-podcast" aria-controls="panel-podcast" aria-selected="false" data-tab="podcast" tabindex="-1">Podcast</button>
-        <button type="button" class="media-tab" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" data-tab="gallery" tabindex="-1">Galería</button>
-        <button type="button" class="media-tab" role="tab" id="tab-resources" aria-controls="panel-resources" aria-selected="false" data-tab="resources" tabindex="-1">Recursos</button>
-      </div>
-
-      <div class="media-panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos">
-        <div class="media-featured-card">
-          <div class="media-featured-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5l6 2.5-6 2.5z" fill="currentColor"/></svg>
-          </div>
-          <div class="media-featured-text">
-            <h3>Suscribite a nuestro canal</h3>
-            <p>Todos nuestros videos están en YouTube. Suscribite para no perderte ningún contenido nuevo.</p>
-          </div>
-          <a href="https://youtube.com/@activemosjoven?si=oqGbiL9UH4lax87C" target="_blank" rel="noopener" class="btn btn-primary">Ir al canal <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11.5M8 1l4.5 4L8 9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <div class="media-grid" data-media-list="videos"></div>
-      </div>
-
-      <div class="media-panel" id="panel-podcast" role="tabpanel" aria-labelledby="tab-podcast" hidden>
-        <div class="media-grid" data-media-list="podcast"></div>
-      </div>
-
-      <div class="media-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
-        <div class="media-gallery-grid" data-media-list="gallery"></div>
-      </div>
-
-      <div class="media-panel" id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
-        <div class="media-grid" data-media-list="resources"></div>
-      </div>
+  <section class="media-hub" aria-label="Episodios del podcast">
+    <div class="container" data-podcast>
+      <div class="media-grid" data-podcast-episodes></div>
     </div>
   </section>
 </main>
-
-<div class="lightbox" data-lightbox hidden>
-  <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar imagen">
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
-  <img data-lightbox-img src="" alt="">
-</div>
 
 <footer class="site-footer" id="contacto">
   <div class="container footer-top">
@@ -162,18 +112,8 @@
         <li><a href="somos.html">Somos</a></li>
         <li><a href="abramos-debate.html">Abramos debate</a></li>
         <li><a href="actividades.html">Actividades</a></li>
-        <li><a href="multimedia.html">Recursos</a></li>
+        <li><a href="podcast.html">Podcast</a></li>
         <li><a href="index.html#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-
-    <nav class="footer-col" aria-label="Recursos">
-      <h2>Recursos</h2>
-      <ul>
-        <li><a href="multimedia.html#recursos">Materiales</a></li>
-        <li><a href="multimedia.html#recursos">Guías</a></li>
-        <li><a href="abramos-debate.html">Noticias</a></li>
-        <li><a href="multimedia.html">Multimedia</a></li>
       </ul>
     </nav>
 
@@ -207,7 +147,7 @@
 <script src="js/legal-config.js" defer></script>
 <script src="js/auth.js" defer></script>
 <script src="js/avatars.js" defer></script>
-<script src="js/media.js" defer></script>
+<script src="js/podcast.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

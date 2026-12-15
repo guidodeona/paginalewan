@@ -10,9 +10,9 @@ Sitio estático (HTML + CSS + JS sin framework) publicado en Vercel, con Supabas
 4. Correr `python scripts/og-images.py`: genera la imagen para compartir en redes (1200×630) en `assets/images/og/<id>.jpg`. En el `<head>` del artículo, `og:image` y `twitter:image` tienen que apuntar a esa imagen.
 5. Revisar que el `<title>` tenga como mucho ~60 caracteres y la `meta description` como mucho ~155: si son más largos, Google los corta en los resultados.
 
-## Cargar podcast, videos y recursos
+## Cargar episodios del podcast
 
-Todo sale de `data/media.json` (no hay que tocar `multimedia.html`). El formato de cada lista está explicado al principio de `js/media.js`. Por ejemplo, para el podcast:
+Todo sale de `data/media.json` (no hay que tocar `podcast.html`). El formato está explicado al principio de `js/podcast.js`:
 
 ```json
 "podcast": {
@@ -27,7 +27,7 @@ Todo sale de `data/media.json` (no hay que tocar `multimedia.html`). El formato 
 }
 ```
 
-Los episodios y videos se ordenan solos del más nuevo al más viejo. Las imágenes (`image`) tienen que estar subidas al sitio, en `assets/images/`: la política de seguridad bloquea las imágenes de otros dominios.
+Los episodios se ordenan solos del más nuevo al más viejo. Las imágenes (`image`) tienen que estar subidas al sitio, en `assets/images/`: la política de seguridad bloquea las imágenes de otros dominios.
 
 ## Cambiar el menú o el footer
 
