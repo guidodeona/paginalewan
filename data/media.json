@@ -1,6 +1,9 @@
 {
   "videos": [],
-  "podcast": [],
+  "podcast": {
+    "show": {},
+    "episodes": []
+  },
   "gallery": [
     { "src": "assets/images/monumento.jpeg", "alt": "Monumento a la Bandera, Rosario" },
     { "src": "assets/images/bandera.jpeg", "alt": "Bandera argentina" },
